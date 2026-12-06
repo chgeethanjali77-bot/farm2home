@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm2Home - Fresh From Farms</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌱 Farm2Home</h1>
+    <p>Fresh From Farm To Your Home</p>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="#login">Login</a>
+        <a href="#cart">Cart 🛒</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Fresh Products Directly From Farmers</h2>
+    <p>Healthy food, Fresh quality and Best prices.</p>
+    <input type="text" id="search" placeholder="Search products...">
+    <button onclick="searchProducts()">Search</button>
+</section>
+
+<section id="products">
+    <h2>Our Products</h2>
+    <div class="product-list">
+        <div class="product">
+            <h3>Rice</h3>
+            <p>₹60 / kg</p>
+            <button onclick="addToCart('Rice',60)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Wheat</h3>
+            <p>₹45 / kg</p>
+            <button onclick="addToCart('Wheat',45)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Sugar</h3>
+            <p>₹50 / kg</p>
+            <button onclick="addToCart('Sugar',50)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Toor Dal</h3>
+            <p>₹120 / kg</p>
+            <button onclick="addToCart('Toor Dal',120)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Cooking Oil</h3>
+            <p>₹140 / litre</p>
+            <button onclick="addToCart('Cooking Oil',140)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Tomatoes</h3>
+            <p>₹40 / kg</p>
+            <button onclick="addToCart('Tomatoes',40)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Potatoes</h3>
+            <p>₹35 / kg</p>
+            <button onclick="addToCart('Potatoes',35)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <h3>Onions</h3>
+            <p>₹45 / kg</p>
+            <button onclick="addToCart('Onions',45)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<section id="cart">
+    <h2>My Cart 🛒</h2>
+    <div id="cart-items"></div>
+    <h3 id="total">Total: ₹0</h3>
+</section>
+
+<section id="about">
+    <h2>About Farm2Home</h2>
+    <p>We connect farmers directly with customers without middlemen.</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Farm2Home - Freshness at Your Doorstep.</p>
+</section>
+
+<footer>
+    <p>© 2026 Farm2Home. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
