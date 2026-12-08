@@ -45042,7 +45042,7 @@ if(!f.b.test(g)){m.c.a2(t.J).f.eD(B.T_)
 s=1
 break}m.a6(new A.arM(m))
 p=4
-f=A.f5("http://localhost:5000/api/send-otp")
+f=A.f5("https://YOUR-RENDER-URL.onrender.com/api/send-otp")
 j=t.N
 i=A.an(["Content-Type","application/json"],j,j)
 s=7
