@@ -630,7 +630,7 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       final response = await http
           .post(
-            Uri.parse('http://localhost:5000/api/send-otp'),
+           Uri.parse('https://YOUR-RENDER-URL.onrender.com/api/send-otp'),
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({'phone': phone}),
           )
