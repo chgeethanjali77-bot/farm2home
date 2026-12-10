@@ -63,7 +63,7 @@ app.post("/api/send-otp", (req, res) => {
   });
 
   // Testing only: OTP appears in backend logs
-  console.log(`Test OTP generated for ${phone}`);
+ console.log(`Test OTP generated for ${phone}: ${otp}`);
 
   res.json({
     success: true,
