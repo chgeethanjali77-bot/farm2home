@@ -5,32 +5,26 @@ const crypto = require("crypto");
 
 const app = express();
 
-// Middleware
-app.use(cors({
-  origin: "*",
-  methods: ["GET", "POST", "OPTIONS"],
-  allowedHeaders: ["Content-Type"]
-}));
-
+app.use(cors());
 app.use(express.json());
 
-// Temporary OTP storage (testing only)
+// Temporary OTP storage for testing
 const otpStore = new Map();
 
-// Home API
+// Home
 app.get("/", (req, res) => {
   res.send("Farm2Home Backend is Running!");
 });
 
-// Health Check API
+// Health check
 app.get("/health", (req, res) => {
   res.json({
     success: true,
-    message: "Farm2Home Backend is Working!"
+    message: "Backend Working"
   });
 });
 
-// Products API
+// Products
 app.get("/api/products", (req, res) => {
   res.json([
     { name: "Rice", price: 60 },
@@ -44,15 +38,7 @@ app.get("/api/products", (req, res) => {
   ]);
 });
 
-// GET information only (does not send OTP)
-app.get("/api/send-otp", (req, res) => {
-  res.json({
-    success: false,
-    message: "Please use POST request to send OTP."
-  });
-});
-
-// Send OTP API
+// Send OTP
 app.post("/api/send-otp", (req, res) => {
   try {
     const phone = String(req.body.phone || "").trim();
@@ -60,47 +46,39 @@ app.post("/api/send-otp", (req, res) => {
     if (!/^[6-9]\d{9}$/.test(phone)) {
       return res.status(400).json({
         success: false,
-        message: "Enter a valid 10-digit Indian mobile number"
+        message: "Invalid phone number"
       });
     }
 
     const otp = crypto.randomInt(100000, 1000000).toString();
 
     otpStore.set(phone, {
-      otp: otp,
+      otp,
       expiresAt: Date.now() + 5 * 60 * 1000
     });
 
-    // Testing only: OTP appears in Render backend logs
-    console.log(`Test OTP generated for ${phone}: ${otp}`);
+    console.log("TEST OTP:", otp);
 
-    return res.json({
+    res.status(200).json({
       success: true,
-      message: "Test OTP generated. Check backend logs."
+      message: "OTP generated successfully"
     });
 
   } catch (error) {
-    console.error("Send OTP Error:", error);
+    console.error("SEND OTP ERROR:", error);
 
-    return res.status(500).json({
+    res.status(500).json({
       success: false,
-      message: "Unable to send OTP. Please try again."
+      message: "OTP generation failed"
     });
   }
 });
 
-// Verify OTP API
+// Verify OTP
 app.post("/api/verify-otp", (req, res) => {
   try {
     const phone = String(req.body.phone || "").trim();
     const otp = String(req.body.otp || "").trim();
-
-    if (!phone || !otp) {
-      return res.status(400).json({
-        success: false,
-        message: "Phone number and OTP are required"
-      });
-    }
 
     const saved = otpStore.get(phone);
 
@@ -109,7 +87,7 @@ app.post("/api/verify-otp", (req, res) => {
 
       return res.status(400).json({
         success: false,
-        message: "OTP expired or not found. Please request a new OTP."
+        message: "OTP expired. Request a new OTP."
       });
     }
 
@@ -122,33 +100,24 @@ app.post("/api/verify-otp", (req, res) => {
 
     otpStore.delete(phone);
 
-    return res.json({
+    res.status(200).json({
       success: true,
-      message: "Login successful!"
+      message: "Login successful"
     });
 
   } catch (error) {
-    console.error("Verify OTP Error:", error);
+    console.error("VERIFY OTP ERROR:", error);
 
-    return res.status(500).json({
+    res.status(500).json({
       success: false,
-      message: "OTP verification failed. Please try again."
+      message: "Verification failed"
     });
   }
-});
-
-// Invalid API route handler
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    message: "API route not found"
-  });
 });
 
 // Server
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Farm2Home Backend running on port ${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Farm2Home running on port ${PORT}`);
 });
-
